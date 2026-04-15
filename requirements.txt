@@ -1,0 +1,8 @@
+Flask==3.0.0
+APScheduler==3.10.4
+requests==2.31.0
+python-telegram-bot==20.7
+groq==0.4.2
+python-dotenv==1.0.0
+pytz==2023.3
+dateparser==1.2.0
