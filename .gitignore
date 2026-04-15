@@ -2,3 +2,15 @@
 *.db
 *.log
 __pycache__/
+
+# Theia özel - GİZLİ ve geçici dosyalar
+.env
+*.db
+*.sqlite
+*.log
+__pycache__/
+*.pyc
+nohup.out
+*.bak
+*.backup
+*.old

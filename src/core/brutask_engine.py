@@ -34,20 +34,6 @@ groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 HABER_KEYWORDS = ["haber", "gelisme", "tarar msin", "yeni ne var", "gündem", "aihaber"]
 
-MOTIVASYON = [
-    "Karmaşıklığı sadeleştir, öze odaklan.",
-    "Düşünceyi canlı tutan, onun akış hızıdır.",
-    "Bugün bilişsel dengeyi koruyarak dönüşümü hızlandır.",
-    "Underthinking: En basit çözüm, genellikle en doğru olandır.",
-    "Sınırları esnet ama zemini terk etme.",
-    "Sistem kuran kazanır, sistem içinde kalan kalır.",
-    "Huzur, dışarıda değil; kurduğun düzende gizli."
-]
-
-def motivasyon_gonder():
-    secilen = random.choice(MOTIVASYON)
-    send_telegram(f"🔔 {secilen}")
-    print(f"--- [MOTIVASYON] {secilen}")
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -426,15 +412,17 @@ async def ozet(update: Update, context: ContextTypes.DEFAULT_TYPE):
 if __name__ == "__main__":
     init_db()
     print("--- THEIA Guard v4.1 (Düzeltilmiş Görev Takibi) Çalışıyor ---")
-    
     app = ApplicationBuilder().token(BOT_TOKEN).connect_timeout(30).read_timeout(30).build()
-    
     app.add_handler(CommandHandler("aihaber", aihaber))
     app.add_handler(CommandHandler("liste", liste))
     app.add_handler(CommandHandler("ozet", ozet))
     app.add_handler(CallbackQueryHandler(handle_task_callback))
-    app.add_handler(MessageHandler(filters.TEXT & \~filters.COMMAND, handle_message))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     app.add_handler(MessageHandler(filters.VOICE, handle_voice))
-    
-    print("🤖 Telegram botu başlatıldı. Termux'ta arka planda çalıştırabilirsiniz.")
     app.run_polling()
+
+if __name__ == "__main__":
+    init_db()
+    load_pending_reminders()
+    scheduler.start()
+    app.run(host='0.0.0.0', port=5050, debug=False)
