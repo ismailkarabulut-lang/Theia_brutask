@@ -426,18 +426,15 @@ async def ozet(update: Update, context: ContextTypes.DEFAULT_TYPE):
 if __name__ == "__main__":
     init_db()
     print("--- THEIA Guard v4.1 (Düzeltilmiş Görev Takibi) Çalışıyor ---")
+    
     app = ApplicationBuilder().token(BOT_TOKEN).connect_timeout(30).read_timeout(30).build()
+    
     app.add_handler(CommandHandler("aihaber", aihaber))
     app.add_handler(CommandHandler("liste", liste))
     app.add_handler(CommandHandler("ozet", ozet))
     app.add_handler(CallbackQueryHandler(handle_task_callback))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    app.add_handler(MessageHandler(filters.TEXT & \~filters.COMMAND, handle_message))
     app.add_handler(MessageHandler(filters.VOICE, handle_voice))
+    
+    print("🤖 Telegram botu başlatıldı. Termux'ta arka planda çalıştırabilirsiniz.")
     app.run_polling()
-
-if __name__ == "__main__":
-    init_db()
-    load_pending_reminders()
-    scheduler.add_job(motivasyon_gonder, 'cron', hour='*', minute=0, timezone='Europe/Istanbul')
-    scheduler.start()
-    app.run(host='0.0.0.0', port=5050, debug=False)
